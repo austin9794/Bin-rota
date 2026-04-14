@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bin Rota</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="main-app">
+  <header>
+    <h1>Bin Rota</h1>
+    <p id="header-sub">Flat 4 · General Waste</p>
+  </header>
+
+  <div class="container">
+
+    <div class="current-card">
+      <div class="current-label">It's their turn</div>
+      <div class="avatar" id="current-avatar"></div>
+      <div class="current-name" id="current-name"></div>
+      <div id="overdue-badge" class="overdue-badge" style="display:none;">Overdue — 7+ days</div>
+      <div class="current-since" id="current-since"></div>
+      <div class="email-status" id="email-status">
+        <span class="dot" id="email-dot"></span>
+        <span id="email-label">Email reminder not configured</span>
+      </div>
+      <button class="done-btn" onclick="markDone()">Mark as done</button>
+    </div>
+
+    <div class="next-label">Order</div>
+
+    <div class="rota-card" id="rota-list"></div>
+
+    <div class="history-card">
+      <div class="history-header">
+        History
+        <button class="clear-btn" onclick="clearHistory()">Clear</button>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+    <div class="config-card">
+      <div class="config-header" onclick="toggleConfig()">
+        Email settings
+        <svg class="chevron" id="chevron" width="14" height="14" viewBox="0 0 14 14">
+          <path d="M2 4.5L7 9.5L12 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="config-body" id="config-body">
+        <p style="font-size:0.78rem;color:var(--muted);line-height:1.6;">
+          Enter each person's email. A reminder will be sent 3 days after their turn starts.
+          Uses <a href="https://www.emailjs.com" target="_blank">EmailJS</a>.
+        </p>
+
+        <div class="config-row">
+          <label>EmailJS Service ID</label>
+          <input type="text" id="ejs-service">
+        </div>
+        <div class="config-row">
+          <label>EmailJS Template ID</label>
+          <input type="text" id="ejs-template">
+        </div>
+        <div class="config-row">
+          <label>EmailJS Public Key</label>
+          <input type="text" id="ejs-key">
+        </div>
+
+        <hr>
+
+        <div id="email-fields"></div>
+
+        <button class="save-btn" onclick="saveSettings()">Save settings</button>
+        <span class="success-msg" id="save-success">Saved!</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="confirm-page" id="confirm-page"></div>
+
+<!-- External JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
